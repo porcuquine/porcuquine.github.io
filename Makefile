@@ -26,11 +26,13 @@ ORG_FILES := \
 	until-six.org
 ORG_TARGETS := $(addprefix $(OUTPUT_DIR)/,$(ORG_FILES:.org=.html))
 STATIC_HTML := \
+	a-universe-in-revision.html \
 	index.html \
 	an-essay-written-with-a-language-model.html \
 	market-forces-and-reality.html \
 	in-context-learning-exploration.html
 BEHIND_SCENES_HTML := \
+	a-universe-in-revision-behind-the-scenes.html \
 	committee-behind-the-scenes.html \
 	the-gradient-behind-the-scenes.html \
 	mirrors-are-also-people-behind-the-scenes.html \
@@ -44,7 +46,7 @@ BEHIND_SCENES_TARGETS := $(addprefix $(OUTPUT_DIR)/,$(BEHIND_SCENES_HTML))
 
 .PHONY: all clean zip latest-zip add-chatgpt-piece add-codex-piece
 
-all: $(ORG_TARGETS) $(STATIC_TARGETS) $(BEHIND_SCENES_TARGETS)
+all: $(ORG_TARGETS) $(STATIC_TARGETS) $(BEHIND_SCENES_TARGETS) $(OUTPUT_DIR)/LICENSE-Three.js.txt
 
 $(OUTPUT_DIR):
 	mkdir -p "$(OUTPUT_DIR)"
@@ -77,4 +79,7 @@ $(OUTPUT_DIR)/%-behind-the-scenes.html: $(BEHIND_DIR)/%-behind-the-scenes.html |
 	cp "$<" "$@"
 
 $(OUTPUT_DIR)/%.html: $(STATIC_DIR)/%.html | $(OUTPUT_DIR)
+	cp "$<" "$@"
+
+$(OUTPUT_DIR)/LICENSE-Three.js.txt: $(STATIC_DIR)/LICENSE-Three.js.txt | $(OUTPUT_DIR)
 	cp "$<" "$@"

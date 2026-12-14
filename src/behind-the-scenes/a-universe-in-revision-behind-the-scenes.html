@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behind the scenes — A Universe in Revision</title>
+  <style id="presentation-style">
+/* Presentation layer only. The artwork's existing rules are intentionally untouched. */
+.locked-artwork {
+  position: relative;
+}
+.presentation-tools {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 10;
+  top: clamp(14px, 2.5vh, 34px);
+  right: clamp(16px, 2.6vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px 18px;
+  max-width: calc(100% - 32px);
+}
+.creation-stamp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .65em;
+  border: 1px solid #edf5ee;
+  border-radius: 2px;
+  padding: 7px 9px;
+  color: #edf5ee;
+  font: 600 12px/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: .09em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.presentation-link {
+  color: #edf5ee;
+  font: 400 15px/1.4 Georgia, serif;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.presentation-link:hover {
+  color: #a7f5b5;
+}
+.presentation-link:focus-visible {
+  outline: 2px solid #edf5ee;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+/* Keep the tools in a separate band when the empty upper-right area is too narrow. */
+@media (max-width: 1050px), (max-height: 390px) {
+  .presentation-tools {
+    position: relative;
+    top: auto;
+    right: auto;
+    max-width: none;
+    padding: 12px 20px;
+    background: #07121f;
+  }
+}
+
+/* The process record is its own independent, semantic document. */
+.metadata-page {
+  box-sizing: border-box;
+  margin: 0;
+  min-height: 100vh;
+  background: #07121f;
+  color: #d8e5df;
+  font: 400 18px/1.65 Georgia, serif;
+}
+.metadata-page *, .metadata-page *::before, .metadata-page *::after {
+  box-sizing: border-box;
+}
+.metadata-page .presentation-tools {
+  position: relative;
+  inset: auto;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 25px clamp(22px, 5vw, 56px) 0;
+}
+.process-record {
+  width: min(100%, 1000px);
+  margin: 0 auto;
+  padding: 38px clamp(22px, 5vw, 56px) 64px;
+}
+.process-record h1 {
+  margin: 0 0 12px;
+  color: #edf5ee;
+  font: 400 clamp(30px, 4vw, 46px)/1.15 Georgia, serif;
+  letter-spacing: -.01em;
+}
+.process-record h2 {
+  color: #edf5ee;
+  margin: 38px 0 12px;
+  font: 400 25px/1.3 Georgia, serif;
+}
+.process-record p {
+  margin: 0 0 1em;
+}
+.process-record .record-date {
+  color: #edf5ee;
+  margin-bottom: 4px;
+}
+.process-record .record-note {
+  color: #b5cbd6;
+}
+.process-summary {
+  margin: 28px 0 0;
+  padding: 16px 0;
+  border-top: 1px solid #375266;
+  border-bottom: 1px solid #375266;
+}
+.process-summary > div {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 14px;
+  padding: 6px 0;
+}
+.process-summary dt {
+  color: #edf5ee;
+  font-weight: 600;
+}
+.process-summary dd {
+  margin: 0;
+}
+.process-record .timing-note {
+  color: #b5cbd6;
+  font-size: 16px;
+  margin-top: 14px;
+}
+.assembly-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.assembly-log > li {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid #294455;
+}
+.assembly-log .log-time {
+  color: #a7d3e6;
+  font: 600 14px/1.6 system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding-top: 3px;
+  white-space: nowrap;
+}
+.assembly-log p {
+  margin: 0;
+}
+.process-record .record-conclusion {
+  color: #b5cbd6;
+  border-top: 1px solid #375266;
+  padding-top: 22px;
+  margin-top: 0;
+}
+@media (max-width: 540px) {
+  .metadata-page { font-size: 17px; }
+  .metadata-page .presentation-tools { padding-top: 18px; }
+  .process-record { padding-top: 28px; }
+  .process-summary > div, .assembly-log > li {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .assembly-log .log-time { padding-top: 0; }
+}
+
+/* A sibling navigation link, outside the locked artwork. */
+.artwork-tools {
+  left: clamp(16px, 2.6vw, 40px);
+  max-width: none;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.artwork-tools .presentation-home {
+  color: #edf5ee;
+  white-space: nowrap;
+  font: 400 15px/1.4 Georgia, serif;
+  pointer-events: auto;
+}
+.artwork-tools .presentation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px 18px;
+  max-width: 100%;
+  margin-left: auto;
+  pointer-events: auto;
+}
+@media (max-width: 1050px), (max-height: 390px) {
+  .artwork-tools {
+    left: auto;
+    pointer-events: auto;
+  }
+}
+.authorial-intent {
+  border-top: 1px solid #375266;
+  margin-top: 32px;
+  padding-top: 28px;
+}
+.process-record .authorial-intent h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+<body class="metadata-page">
+  <header class="presentation-tools" aria-label="Artwork presentation">
+    <a class="presentation-link" href="./a-universe-in-revision.html">Back to artwork</a>
+  </header>
+  <main>
+    <article class="process-record">
+      <h1>Behind the scenes — A Universe in Revision</h1>
+      <p class="record-date">Date: <time datetime="2026-12-14">14 December 2026</time>.</p>
+      <p class="record-note">Times approximate UTC, reconstructed from the session record.</p>
+
+      <dl class="process-summary">
+        <div><dt>First sketch:</dt><dd>approximately <time datetime="2026-12-14T20:30:06Z">20:30:06</time>.</dd></div>
+        <div><dt>Artwork locked:</dt><dd>approximately <time datetime="2026-12-14T21:12:07Z">21:12:07</time>.</dd></div>
+        <div><dt>Creation time:</dt><dd>approximately <time datetime="PT42M1S">42 minutes 1 second</time> wall-clock, including pauses and waiting; publication preparation continued afterward.</dd></div>
+      </dl>
+      <p class="timing-note">This is elapsed wall-clock time, not active labor; the seconds are reconstructed, not exact.</p>
+
+      <h2>Assembly log</h2>
+      <ol class="assembly-log">
+        <li><span class="log-time">~<time datetime="2026-12-14T20:30Z">20:30</time></span><p>A translucent blue tetrahedron was sketched on screen.</p></li>
+        <li><span class="log-time">~<time datetime="2026-12-14T20:32Z">20:32</time>–<time datetime="2026-12-14T20:44Z">20:44</time></span><p>The sketch became a local Three.js preview for rapid visual iteration. Red vertex spheres, a green shell, central light, and precessing motion were developed through successive visual requests and checks.</p></li>
+        <li><span class="log-time">~<time datetime="2026-12-14T20:44Z">20:44</time></span><p>The imagined manuscript was remapped into curved tangent patches to follow the sphere without pole distortion.</p></li>
+        <li><span class="log-time">~<time datetime="2026-12-14T20:52Z">20:52</time></span><p>The inscription was made to start yellow and build toward a capped density while individual glyphs evolved.</p></li>
+        <li><span class="log-time">~<time datetime="2026-12-14T20:53Z">20:53</time></span><p>A neighbor-coupled phase model was added; adjacent states affect evolution and color.</p></li>
+        <li><span class="log-time">~<time datetime="2026-12-14T20:56Z">20:56</time></span><p>The palette was revised so red and blue visibly appeared alongside the other colors. Diagrams were varied and linked to recurring invented symbols.</p></li>
+        <li><span class="log-time">~<time datetime="2026-12-14T20:56Z">20:56</time>–<time datetime="2026-12-14T21:04Z">21:04</time></span><p>The scene became “A Universe in Revision,” with an art-voice account of its behavior. The description was expanded and fitted around the sphere, using circular negative space, a consistent margin, and a no-overlap constraint as guides.</p></li>
+        <li><span class="log-time">~<time datetime="2026-12-14T21:07Z">21:07</time></span><p>A local HTML copy was saved and reopened; its animation and evolving color appeared in the separate preview.</p></li>
+        <li><span class="log-time">~<time datetime="2026-12-14T21:08Z">21:08</time></span><p>A little more text and a modest type-size increase were added and checked at the existing browser zoom.</p></li>
+        <li><span class="log-time">~<time datetime="2026-12-14T21:09Z">21:09</time></span><p>The updated file was submitted to ChatGPT Sites for a private preview.</p></li>
+        <li><span class="log-time">~<time datetime="2026-12-14T21:10Z">21:10</time></span><p>An owner-only deployment was selected for review; a decoupled, reusable process log and small elapsed-time stamp were proposed.</p></li>
+        <li><span class="log-time">~<time datetime="2026-12-14T21:12Z">21:12</time></span><p>The artwork itself was locked; the separate process presentation and publication preparation continued.</p></li>
+      </ol>
+      <p class="record-conclusion">This is a selective reconstruction of milestones, not a verbatim transcript. It records the dialogue-driven cycle of seeing, adjusting, and assembling the work.</p>
+      <section class="authorial-intent" aria-labelledby="authorial-intent-heading">
+        <h2 id="authorial-intent-heading">Authorial intent and choices — reconstructed from the session, not a verbatim transcript</h2>
+        <p>The piece began with a translucent blue tetrahedron turning slowly. The author added red spheres at its vertices and a thin translucent green shell tangent to their outermost points. For the motion, the author imagined a heavy bar through the middle, invisible in the image but affecting the whole object’s inertia. The requested wobble should move naturally, not as a prescribed cone or a visible rigid axle.</p>
+        <p>The shell’s markings became a fictional manuscript rather than a grid or a human-readable language: small varied paragraphs, as if an ancient mad genius were working out the universe. The writing should look drawn on the sphere without distortion at the poles. The author asked for equations and varied geometric diagrams, including Feynman-diagram inspiration, related to recurring symbols rather than arbitrary decoration.</p>
+        <p>The author wanted the writing to evolve without a repeating loop, to begin yellow, grow toward a steady density, and change colors through interactions. The marks should retain manuscript structure while crawling locally; at density their collective behavior should look fluid-like without being in a simulated fluid. The rate and palette were adjusted by looking at successive previews.</p>
+        <p>The scene became an installation, “A Universe in Revision.” The surrounding text was to explain the behavior accurately in the voice of an art project, not documentation, and to flow around the sphere with a uniform margin and no overlap. The author locked the artwork after seeing the result but allowed the presentation container to change.</p>
+        <p>The author described the art of assembly as part of the work, comparing this form to photography. A decoupled “Behind the scenes” record and creation-time stamp were proposed as reusable metadata alongside the artwork.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
