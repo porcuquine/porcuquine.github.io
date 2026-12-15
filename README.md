@@ -23,11 +23,14 @@ Rebuild the published site locally:
 make
 ```
 
-This does three things:
+This does four things:
 
 1. exports the Org files listed in `ORG_FILES` from `src/essays/` to same-named `*.html` in `public/`
 2. copies the static HTML pages listed in `STATIC_HTML` from `src/static/` into `public/`
 3. copies the process pages listed in `BEHIND_SCENES_HTML` from `src/behind-the-scenes/` into `public/`
+4. copies the MP3s listed in `AUDIO_FILES` from `src/static/audio/` into `public/audio/`
+
+The published Interplay edits are checked in. To reproduce them separately with NumPy and FFmpeg, run `python3 build/interplay-mix.py /tmp/interplay-edits`. The source is `Interplay.mp3` (Separate solos). The earlier recording discussed with Gemini is `Interplay-old.mp3`.
 
 To remove generated output:
 

@@ -25,13 +25,17 @@ ORG_FILES := \
 	the-proof-finishes.org \
 	until-six.org
 ORG_TARGETS := $(addprefix $(OUTPUT_DIR)/,$(ORG_FILES:.org=.html))
+AUDIO_FILES := Interplay.mp3 Interplay-old.mp3 Interplay-After-Hours.mp3 Interplay-Duet-Mix.mp3
+AUDIO_TARGETS := $(addprefix $(OUTPUT_DIR)/audio/,$(AUDIO_FILES))
 STATIC_HTML := \
+	interplay.html \
 	a-universe-in-revision.html \
 	index.html \
 	an-essay-written-with-a-language-model.html \
 	market-forces-and-reality.html \
 	in-context-learning-exploration.html
 BEHIND_SCENES_HTML := \
+	interplay-behind-the-scenes.html \
 	a-universe-in-revision-behind-the-scenes.html \
 	committee-behind-the-scenes.html \
 	the-gradient-behind-the-scenes.html \
@@ -46,7 +50,7 @@ BEHIND_SCENES_TARGETS := $(addprefix $(OUTPUT_DIR)/,$(BEHIND_SCENES_HTML))
 
 .PHONY: all clean zip latest-zip add-chatgpt-piece add-codex-piece
 
-all: $(ORG_TARGETS) $(STATIC_TARGETS) $(BEHIND_SCENES_TARGETS) $(OUTPUT_DIR)/LICENSE-Three.js.txt
+all: $(AUDIO_TARGETS) $(ORG_TARGETS) $(STATIC_TARGETS) $(BEHIND_SCENES_TARGETS) $(OUTPUT_DIR)/LICENSE-Three.js.txt
 
 $(OUTPUT_DIR):
 	mkdir -p "$(OUTPUT_DIR)"
@@ -82,4 +86,8 @@ $(OUTPUT_DIR)/%.html: $(STATIC_DIR)/%.html | $(OUTPUT_DIR)
 	cp "$<" "$@"
 
 $(OUTPUT_DIR)/LICENSE-Three.js.txt: $(STATIC_DIR)/LICENSE-Three.js.txt | $(OUTPUT_DIR)
+	cp "$<" "$@"
+
+$(OUTPUT_DIR)/audio/%.mp3: $(STATIC_DIR)/audio/%.mp3 | $(OUTPUT_DIR)
+	mkdir -p "$(@D)"
 	cp "$<" "$@"
