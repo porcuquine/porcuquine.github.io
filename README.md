@@ -8,7 +8,8 @@ GitHub Pages publishes the artifact built from `public/` by the Pages workflow.
 - `src/essays/*.org`: source essays written in Org Mode
 - `src/static/*.html`: hand-authored or legacy static pages copied into the published site
 - `src/behind-the-scenes/*.html`: generated/captured process pages copied into the published site
-- `src/transcripts/*.txt`: raw transcript or excerpt sources for reconstructed process pages
+- `src/transcripts/`: transcript or excerpt sources for reconstructed process pages
+- `studies/after-you/`: recordings, score and instruments for *After You*
 - `build/export-org.el`: batch Org-to-HTML exporter with minimal site defaults
 - `Makefile`: builds the publishable site into `public/`
 - `public/`: generated site artifact; ignored locally and rebuilt as needed
@@ -28,7 +29,9 @@ This does four things:
 1. exports the Org files listed in `ORG_FILES` from `src/essays/` to same-named `*.html` in `public/`
 2. copies the static HTML pages listed in `STATIC_HTML` from `src/static/` into `public/`
 3. copies the process pages listed in `BEHIND_SCENES_HTML` from `src/behind-the-scenes/` into `public/`
-4. copies the MP3s listed in `AUDIO_FILES` from `src/static/audio/` into `public/audio/`
+4. copies the Interplay and After You recordings into `public/audio/` and packages the After You source with Python 3
+
+The [After You score](studies/after-you/README.md) can be rendered independently. The web build uses the finished MP3 and FLAC. It creates `public/After-You-Source.zip` from the score, instruments, studio and rendering notes.
 
 The published Interplay edits are checked in. To reproduce them separately with NumPy and FFmpeg, run `python3 build/interplay-mix.py /tmp/interplay-edits`. The source is `Interplay.mp3` (Separate solos). The earlier recording discussed with Gemini is `Interplay-old.mp3`.
 

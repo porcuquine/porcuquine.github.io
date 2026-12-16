@@ -27,7 +27,11 @@ ORG_FILES := \
 ORG_TARGETS := $(addprefix $(OUTPUT_DIR)/,$(ORG_FILES:.org=.html))
 AUDIO_FILES := Interplay.mp3 Interplay-old.mp3 Interplay-After-Hours.mp3 Interplay-Duet-Mix.mp3
 AUDIO_TARGETS := $(addprefix $(OUTPUT_DIR)/audio/,$(AUDIO_FILES))
+AFTER_YOU_DIR := studies/after-you
+AFTER_YOU_AUDIO := $(addprefix $(OUTPUT_DIR)/audio/,After-You.mp3 After-You.flac)
+AFTER_YOU_SOURCE := $(addprefix $(AFTER_YOU_DIR)/,README.md score.py instruments.py studio.py)
 STATIC_HTML := \
+	after-you.html \
 	interplay.html \
 	a-universe-in-revision.html \
 	index.html \
@@ -35,6 +39,7 @@ STATIC_HTML := \
 	market-forces-and-reality.html \
 	in-context-learning-exploration.html
 BEHIND_SCENES_HTML := \
+	after-you-behind-the-scenes.html \
 	interplay-behind-the-scenes.html \
 	a-universe-in-revision-behind-the-scenes.html \
 	committee-behind-the-scenes.html \
@@ -51,6 +56,7 @@ BEHIND_SCENES_TARGETS := $(addprefix $(OUTPUT_DIR)/,$(BEHIND_SCENES_HTML))
 .PHONY: all clean zip latest-zip add-chatgpt-piece add-codex-piece
 
 all: $(AUDIO_TARGETS) $(ORG_TARGETS) $(STATIC_TARGETS) $(BEHIND_SCENES_TARGETS) $(OUTPUT_DIR)/LICENSE-Three.js.txt
+all: $(AFTER_YOU_AUDIO) $(OUTPUT_DIR)/After-You-Source.zip
 
 $(OUTPUT_DIR):
 	mkdir -p "$(OUTPUT_DIR)"
@@ -91,3 +97,10 @@ $(OUTPUT_DIR)/LICENSE-Three.js.txt: $(STATIC_DIR)/LICENSE-Three.js.txt | $(OUTPU
 $(OUTPUT_DIR)/audio/%.mp3: $(STATIC_DIR)/audio/%.mp3 | $(OUTPUT_DIR)
 	mkdir -p "$(@D)"
 	cp "$<" "$@"
+
+$(AFTER_YOU_AUDIO): $(OUTPUT_DIR)/audio/%: $(AFTER_YOU_DIR)/% | $(OUTPUT_DIR)
+	mkdir -p "$(@D)"
+	cp "$<" "$@"
+
+$(OUTPUT_DIR)/After-You-Source.zip: $(AFTER_YOU_SOURCE) | $(OUTPUT_DIR)
+	python3 -m zipfile -c "$@" $^
